@@ -1,0 +1,751 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `abe75a15-b9bc-4030-9973-bb495356232e`  
+> - **Started:** 4/13/2026, 5:50:11 AM  
+> - **Duration:** 1m 30s  
+> - **Exported:** 4/13/2026, 5:51:42 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_a99b31da.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `bash`
+
+**Read task instructions**
+
+$ cat /tmp/prompt_a99b31da.txt
+
+<details>
+<summary>48 lines</summary>
+
+````
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: marshmallow-code/marshmallow
+- Local repo: /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo  (read & edit files here)
+- Docker container: bugbash-899b75f7  (test here, repo mounted at /repo)
+
+## Problem Statement
+After upgrading marshmallow to the latest version, any field whose value is `None` silently disappears from the `.dump()` output. Previously, if I had a schema with nullable fields and passed `None` as the value, the key would still appear in the dictionary with a `None` value. Now those keys are simply missing.
+
+For example, I have a schema like:
+
+```python
+class ProfileSchema(Schema):
+    name = fields.Str()
+    bio = fields.Str(allow_none=True)
+    avatar_url = fields.Str(allow_none=True)
+```
+
+When I do `ProfileSchema().dump({"name": "Alice", "bio": None, "avatar_url": None})`, I used to get `{"name": "Alice", "bio": None, "avatar_url": None}`. Now I just get `{"name": "Alice"}`. The `bio` and `avatar_url` keys are completely gone.
+
+This is breaking my API because downstream consumers expect those keys to always be present (even if null). It also breaks nested schemas — if a nested object is `None`, the entire key vanishes from the output instead of showing as `null`.
+
+I haven't changed any of my schema definitions or code. I just bumped the marshmallow version. My environment is Python 3.10 on Linux. I'm wondering if maybe there was some change to how default values or missing sentinels work? Or perhaps a new optimization that's too aggressive about stripping empty values?
+
+This seems like a pretty fundamental change in behavior. Fields with `allow_none=True` should still include `None` in the dump output — that's the whole point of allowing none.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-899b75f7 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-899b75f7 bash -c "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none tests/test_schema.py::TestNestedSchema::test_nested_none tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none tests/test_schema.py::TestPluckSchema::test_pluck_none -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-899b75f7 bash -c "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none tests/test_schema.py::TestNestedSchema::test_nested_none tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none tests/test_schema.py::TestPluckSchema::test_pluck_none -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
+<exited with exit code 0>
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src.**
+
+/tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src
+
+```
+marshmallow
+```
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `bash`
+
+**Check recent commits**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && git --no-pager log --oneline -10
+
+```
+a11a6f9 (HEAD -> main) Buggy baseline (mutation applied)
+09b3377 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `bash`
+
+**Check what was changed in buggy commit**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && git --no-pager diff HEAD~1 --stat
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `bash`
+
+**View the buggy diff**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && git --no-pager diff 09b3377 a11a6f9
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### 💬 Copilot
+
+Hmm, no diff shown. Let me look at the code directly.
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow.**
+
+/tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow
+
+<details>
+<summary>14 lines</summary>
+
+```
+__init__.py
+class_registry.py
+constants.py
+decorators.py
+error_store.py
+exceptions.py
+experimental
+fields.py
+orderedset.py
+py.typed
+schema.py
+types.py
+utils.py
+validate.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `bash`
+
+**Check diff again**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && git --no-pager diff HEAD~1 HEAD
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### 💬 Copilot
+
+The diff is empty between commits — the bug was introduced in the initial commit. Let me look at the serialization logic to find where `None` values get dropped.
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `bash`
+
+**Search for missing/None handling in schema.py**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && grep -n "missing" src/marshmallow/schema.py | head -30
+
+<details>
+<summary>21 lines</summary>
+
+```
+23:from marshmallow.constants import EXCLUDE, INCLUDE, RAISE, missing
+266:    :param partial: Whether to ignore missing fields and not require
+268:        its value is an iterable, only missing fields listed in that iterable
+534:            return error.valid_data or missing
+553:            if value is missing or value is None:
+623:        :param partial: Whether to ignore missing fields and not require
+625:            its value is an iterable, only missing fields listed in that iterable
+663:                raw_value = data.get(field_name, missing)
+664:                if raw_value is missing:
+665:                    # Ignore missing field if we're allowed to.
+699:                if value is not missing:
+732:        :param partial: Whether to ignore missing fields and not require
+734:            its value is an iterable, only missing fields listed in that iterable
+766:        :param partial: Whether to ignore missing fields and not require
+768:            its value is an iterable, only missing fields listed in that iterable
+840:        :param partial: Whether to ignore missing fields and not require
+842:            its value is an iterable, only missing fields listed in that iterable
+871:            ignored will be allowed missing. If `True`, all fields will be allowed missing.
+1169:                            if validated_value is missing:
+1183:                        if validated_value is missing:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `bash`
+
+**Search dump-related code in schema.py**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && grep -n "dump" src/marshmallow/schema.py | head -30
+
+<details>
+<summary>31 lines</summary>
+
+```
+219:        self.dump_only = getattr(meta, "dump_only", ())
+252:        data = schema.dump(album)
+265:    :param dump_only: Fields to skip during deserialization (read-only fields)
+389:        """ Module to use for `loads <marshmallow.Schema.loads>` and `dumps <marshmallow.Schema.dumps>`.
+396:        dump_only: typing.ClassVar[tuple[str, ...] | list[str]]
+422:        dump_only: types.StrSequenceOrSet = (),
+439:        self.dump_only = set(dump_only) or set(self.opts.dump_only)
+448:        self.dump_fields: dict[str, Field] = {}
+500:        :param many: Value of ``many`` on dump or load.
+551:        for attr_name, field_obj in self.dump_fields.items():
+559:    def dump(self, obj: typing.Any, *, many: bool | None = None):
+577:            processed_obj = self._invoke_dump_processors(
+586:            result = self._invoke_dump_processors(
+592:    def dumps(self, obj: typing.Any, *args, many: bool | None = None, **kwargs):
+593:        """Same as :meth:`dump`, except return a JSON-encoded string.
+605:        serialized = self.dump(obj, many=many)
+606:        return self.opts.render_module.dumps(serialized, *args, **kwargs)
+995:        """Update self.fields, self.load_fields, and self.dump_fields based on schema options.
+1030:        load_fields, dump_fields = self.dict_class(), self.dict_class()
+1032:            if not field_obj.dump_only:
+1035:                dump_fields[field_name] = field_obj
+1037:        dump_data_keys = [
+1039:            for name, field_obj in dump_fields.items()
+1041:        if len(dump_data_keys) != len(set(dump_data_keys)):
+1043:                x for x in dump_data_keys if dump_data_keys.count(x) > 1
+1064:        self.dump_fields = dump_fields
+1078:        Also set field load_only and dump_only values if field_name was
+1083:        if field_name in self.dump_only:
+1084:            field_obj.dump_only = True
+1088:    def _invoke_dump_processors(
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow/schema.py (lines 545-560)
+
+<details>
+<summary>16 lines</summary>
+
+```
+545.             Added support for ``compact`` `class Meta <marshmallow.Schema.Meta>` option
+546.             to exclude ``None`` values from serialized output.
+547.         """
+548.         if many and obj is not None:
+549.             return [self._serialize(d, many=False) for d in obj]
+550.         ret = self.dict_class()
+551.         for attr_name, field_obj in self.dump_fields.items():
+552.             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+553.             if value is missing or value is None:
+554.                 continue
+555.             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+556.             ret[key] = value
+557.         return ret
+558. 
+559.     def dump(self, obj: typing.Any, *, many: bool | None = None):
+560.         """Serialize an object to native Python data types according to this
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+Found it! Line 553 has `if value is missing or value is None: continue` — this skips `None` values. The original should only skip `missing` values, not `None`.
+
+Let me verify by looking at the test expectations:
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### ✅ `bash`
+
+**Find the relevant test**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && grep -n "test_none_is_serialized_to_none" tests/test_schema.py
+
+```
+2417:    def test_none_is_serialized_to_none(self, schema, data):
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow/schema.py (lines 540-558)
+
+<details>
+<summary>19 lines</summary>
+
+```
+540.         :param obj: The object(s) to serialize.
+541.         :param many: `True` if ``data`` should be serialized as a collection.
+542.         :return: A dictionary of the serialized data
+543. 
+544.         .. versionchanged:: 4.4.0
+545.             Added support for ``compact`` `class Meta <marshmallow.Schema.Meta>` option
+546.             to exclude ``None`` values from serialized output.
+547.         """
+548.         if many and obj is not None:
+549.             return [self._serialize(d, many=False) for d in obj]
+550.         ret = self.dict_class()
+551.         for attr_name, field_obj in self.dump_fields.items():
+552.             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+553.             if value is missing or value is None:
+554.                 continue
+555.             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+556.             ret[key] = value
+557.         return ret
+558.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### 💬 Copilot
+
+Now let me write a verification test, fix the bug, and validate.
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Write and run verification test**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && cat > test_synthetic_3.py << 'EOF'
+from marshmallow import Schema, fields
+
+class ProfileSchema(Schema):
+    name = fields.Str()
+    bio = fields.Str(allow_none=True)
+    avatar_url = fields.Str(allow_none=True)
+
+def test_none_values_preserved_in_dump():
+    result = ProfileSchema().dump({"name": "Alice", "bio": None, "avatar_url": None})
+    assert result == {"name": "Alice", "bio": None, "avatar_url": None}
+EOF
+docker exec bugbash-899b75f7 bash -c "cd /repo && python3 -m pytest test_synthetic_3.py -xvs"
+
+<details>
+<summary>28 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+test_synthetic_3.py::test_none_values_preserved_in_dump FAILED
+
+=================================== FAILURES ===================================
+______________________ test_none_values_preserved_in_dump ______________________
+
+    def test_none_values_preserved_in_dump():
+        result = ProfileSchema().dump({"name": "Alice", "bio": None, "avatar_url": None})
+>       assert result == {"name": "Alice", "bio": None, "avatar_url": None}
+E       AssertionError: assert {'name': 'Alice'} == {'avatar_url'...ame': 'Alice'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Right contains 2 more items:
+E         {'avatar_url': None, 'bio': None}
+E         
+E         Full diff:
+E           {...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+test_synthetic_3.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED test_synthetic_3.py::test_none_values_preserved_in_dump - AssertionErr...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.10s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+Test confirms the bug. Now fix it — line 553 should only skip `missing`, not `None`:
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow/schema.py
+
+```
+File /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo/src/marshmallow/schema.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `bash`
+
+**Run all tests to validate fix**
+
+$ docker exec bugbash-899b75f7 bash -c "cd /repo && python3 -m pytest test_synthetic_3.py -xvs && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none tests/test_schema.py::TestNestedSchema::test_nested_none tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none tests/test_schema.py::TestPluckSchema::test_pluck_none -xvs"
+
+<details>
+<summary>25 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+test_synthetic_3.py::test_none_values_preserved_in_dump PASSED
+
+============================== 1 passed in 0.06s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump PASSED
+tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output PASSED
+tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_none PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck_none PASSED
+
+============================== 9 passed in 0.35s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 14s</sub>
+
+### 💬 Copilot
+
+All 9 tests pass. Now clean up the verification test and show the final patch:
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### ✅ `bash`
+
+**Clean up test and show final patch**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && git checkout -- test_synthetic_3.py 2>/dev/null; rm -f test_synthetic_3.py && git --no-pager diff
+
+<details>
+<summary>114 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/schema.py b/src/marshmallow/schema.py
+index b230be5..edbc301 100644
+--- a/src/marshmallow/schema.py
++++ b/src/marshmallow/schema.py
+@@ -550,7 +550,7 @@ class Schema(metaclass=SchemaMeta):
+         ret = self.dict_class()
+         for attr_name, field_obj in self.dump_fields.items():
+             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+-            if value is missing or value is None:
++            if value is missing:
+                 continue
+             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+             ret[key] = value
+diff --git a/test_synthetic_3.py b/test_synthetic_3.py
+deleted file mode 100644
+index 016a7ec..0000000
+--- a/test_synthetic_3.py
++++ /dev/null
+@@ -1,94 +0,0 @@
+-"""Synthetic tests verifying that None values are preserved in dump output."""
+-
+-from marshmallow import Schema, fields
+-
+-
+-class SimpleSchema(Schema):
+-    name = fields.Str()
+-    value = fields.Int(allow_none=True)
+-    label = fields.Str(allow_none=True)
+-
+-
+-class NestedInnerSchema(Schema):
+-    x = fields.Int()
+-
+-
+-class OuterSchema(Schema):
+-    child = fields.Nested(NestedInnerSchema)
+-    title = fields.Str()
+-
+-
+-class DefaultsSchema(Schema):
+-    required_field = fields.Str()
+-    nullable_int = fields.Int(allow_none=True)
+-    nullable_str = fields.Str(allow_none=True)
+-    nullable_list = fields.List(fields.Str, allow_none=True)
+-    with_default = fields.Int(allow_none=True, dump_default=99)
+-
+-
+-def test_none_values_are_preserved_in_dump_output():
+-    """When a field has allow_none=True and the value IS None,
+-    the serialized output must include the key with a None value."""
+-    schema = SimpleSchema()
+-    data = {"name": "test", "value": None, "label": None}
+-    result = schema.dump(data)
+-
+-    assert "value" in result, "Key 'value' should be present when value is None"
+-    assert result["value"] is None
+-    assert "label" in result, "Key 'label' should be present when value is None"
+-    assert result["label"] is None
+-
+-
+-def test_nested_none_is_preserved_in_dump():
+-    """When a nested field resolves to None, the key should still appear
+-    in the dump output with a None value."""
+-    schema = OuterSchema()
+-    data = {"child": None, "title": "hello"}
+-    result = schema.dump(data)
+-
+-    assert "child" in result, "Nested field should be present when value is None"
+-    assert result["child"] is None
+-
+-
+-def test_multiple_none_fields_all_present():
+-    """All None-valued fields must appear in the dump result.
+-    The number of keys should match the number of input fields."""
+-    schema = DefaultsSchema()
+-    data = {
+-        "required_field": "ok",
+-        "nullable_int": None,
+-        "nullable_str": None,
+-        "nullable_list": None,
+-        "with_default": None,
+-    }
+-    result = schema.dump(data)
+-
+-    for key in data:
+-        assert key in result, f"Key '{key}' missing from dump output"
+-        if data[key] is None:
+-            assert result[key] is None, f"result['{key}'] should be None, got {result[key]!r}"
+-
+-
+-def test_none_default_preserved_when_value_explicitly_none():
+-    """Even when dump_default is set, an explicitly provided None value
+-    should serialize as None, not be omitted."""
+-    schema = DefaultsSchema()
+-    result = schema.dump({
+-        "required_field": "present",
+-        "nullable_int": None,
+-        "nullable_str": None,
+-        "nullable_list": None,
+-        "with_default": None,
+-    })
+-    assert result["with_default"] is None
+-
+-
+-def test_dump_output_field_count_matches_schema():
+-    """The dump output for a complete input should contain all declared
+-    fields, including those with None values."""
+-    schema = SimpleSchema()
+-    data = {"name": "alice", "value": None, "label": None}
+-    result = schema.dump(data)
+-    assert len(result) == len(data), (
+-        f"Expected {len(data)} keys in dump output, got {len(result)}: {list(result.keys())}"
+-    )
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### 💬 Copilot
+
+The test file deletion is showing because it existed before. Let me clean that up:
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### ✅ `bash`
+
+**Final clean diff**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_claude-opus-4.6_8mv_to2e/repo && git checkout -- test_synthetic_3.py 2>/dev/null; git --no-pager diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/schema.py b/src/marshmallow/schema.py
+index b230be5..edbc301 100644
+--- a/src/marshmallow/schema.py
++++ b/src/marshmallow/schema.py
+@@ -550,7 +550,7 @@ class Schema(metaclass=SchemaMeta):
+         ret = self.dict_class()
+         for attr_name, field_obj in self.dump_fields.items():
+             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+-            if value is missing or value is None:
++            if value is missing:
+                 continue
+             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+             ret[key] = value
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### 💬 Copilot
+
+**Fix:** In `src/marshmallow/schema.py` line 553, the `_serialize` method incorrectly skipped `None` values alongside `missing` values. The condition `if value is missing or value is None` was changed to just `if value is missing`. 
+
+`None` is a valid serialized value (especially for fields with `allow_none=True`) and should be included in dump output. Only the `missing` sentinel should cause a field to be omitted.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

@@ -550,7 +550,7 @@ class Schema(metaclass=SchemaMeta):
         ret = self.dict_class()
         for attr_name, field_obj in self.dump_fields.items():
             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
-            if value is missing or value is None:
+            if value is missing:
                 continue
             key = field_obj.data_key if field_obj.data_key is not None else attr_name
             ret[key] = value
