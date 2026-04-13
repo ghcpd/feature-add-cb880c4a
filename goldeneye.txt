@@ -1,0 +1,1390 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `c600279f-e1e3-4e2e-8308-2d1f7b760f4c`  
+> - **Started:** 4/13/2026, 5:50:11 AM  
+> - **Duration:** 1m 55s  
+> - **Exported:** 4/13/2026, 5:52:07 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_26fbf904.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_26fbf904.txt.**
+
+/tmp/prompt_26fbf904.txt
+
+<details>
+<summary>61 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo  (read & edit files here)
+8. - Docker container: bugbash-c6730116  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading marshmallow to the latest version, any field whose value is `None` silently disappears from the `.dump()` output. Previously, if I had a schema with nullable fields and passed `None` as the value, the key would still appear in the dictionary with a `None` value. Now those keys are simply missing.
+12. 
+13. For example, I have a schema like:
+14. 
+15. ```python
+16. class ProfileSchema(Schema):
+17.     name = fields.Str()
+18.     bio = fields.Str(allow_none=True)
+19.     avatar_url = fields.Str(allow_none=True)
+20. ```
+21. 
+22. When I do `ProfileSchema().dump({"name": "Alice", "bio": None, "avatar_url": None})`, I used to get `{"name": "Alice", "bio": None, "avatar_url": None}`. Now I just get `{"name": "Alice"}`. The `bio` and `avatar_url` keys are completely gone.
+23. 
+24. This is breaking my API because downstream consumers expect those keys to always be present (even if null). It also breaks nested schemas — if a nested object is `None`, the entire key vanishes from the output instead of showing as `null`.
+25. 
+26. I haven't changed any of my schema definitions or code. I just bumped the marshmallow version. My environment is Python 3.10 on Linux. I'm wondering if maybe there was some change to how default values or missing sentinels work? Or perhaps a new optimization that's too aggressive about stripping empty values?
+27. 
+28. This seems like a pretty fundamental change in behavior. Fields with `allow_none=True` should still include `None` in the dump output — that's the whole point of allowing none.
+29. 
+30. ## Setup (if needed)
+31. ```bash
+32. docker exec bugbash-c6730116 bash -c "cd /repo && pip install -e '.[dev]'"
+33. ```
+34. 
+35. ## Testing
+36. Files are bind-mounted — edits in /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo are immediately visible
+37. in the container. No sync step is needed.
+38. ```bash
+39. docker exec bugbash-c6730116 bash -c "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none tests/test_schema.py::TestNestedSchema::test_nested_none tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none tests/test_schema.py::TestPluckSchema::test_pluck_none -xvs"
+40. ```
+41. 
+42. ## Workflow
+43. 1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+46.    - The test should FAIL on the current code and PASS after your fix.
+47.    - Run the test to confirm it fails.
+48. 4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo.
+49. 5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+50.    docker exec bugbash-c6730116 bash -c "cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none tests/test_schema.py::TestNestedSchema::test_nested_none tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none tests/test_schema.py::TestPluckSchema::test_pluck_none -xvs"
+51. 6. **Iterate** until all tests pass.
+52. 7. **Remove Your Verification Test**: Revert ALL test changes.
+53.    Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo to revert each test file.
+54. 8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo && git diff` to output the final patch
+55.    (bug fix only, no test additions).
+56. 
+57. IMPORTANT:
+58. - Only modify files necessary to fix the bug.
+59. - The verification test is for development only — remove it before the final patch.
+60. - Ensure ALL existing tests still pass.
+61.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Check worktree status**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue pinned down and I’m tracing the dump path now. Next I’m reproducing it with a focused test and patching the serializer at the source.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `sql`
+
+**Track bugfix todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track bugfix todos",
+  "query": "INSERT INTO todos (id, title, description, status) VALUES ('reproduce-none-dump-bug','Reproduce None dump bug','Add a temporary focused regression test and confirm the current behavior drops None-valued fields during dump.','in_progress'),('fix-none-serialization','Fix None serialization','Patch marshmallow dump serialization so fields with explicit None remain present while missing values are still excluded.','pending'),('validate-and-clean','Validate and clean','Run the requested test suite, remove temporary test edits, and inspect the final diff.','pending');"
+}
+```
+
+</details>
+
+```
+3 row(s) inserted. Last inserted row ID: 3.
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "missing|allow_none|dump\\(",
+  "path": "/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>69 lines</summary>
+
+```
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/utils.py:10:from marshmallow.constants import missing
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/utils.py:97:def get_value(obj, key: int | str, default=missing):
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:32:from marshmallow.constants import missing as missing_
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:100:    allow_none: bool | None
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:126:        input value is missing. If not set, the field will be excluded from the
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:127:        serialized output if the input value is missing. May be a value or a callable.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:152:    :param allow_none: Set this to `True` if `None` should be considered a valid value during
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:154:        If ``load_default`` is explicitly set to `None` and ``allow_none`` is unset,
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:155:        `allow_none` is implicitly set to ``True``.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:168:        Replace ``missing`` and ``default`` parameters with ``load_default`` and ``dump_default``.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:195:        load_default: typing.Any = missing_,
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:196:        dump_default: typing.Any = missing_,
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:207:        allow_none: bool | None = None,
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:223:        # If allow_none is None and load_default is None
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:225:        self.allow_none = load_default is None if allow_none is None else allow_none
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:228:        if required is True and load_default is not missing_:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:251:            f"load_default={self.load_default}, allow_none={self.allow_none}, "
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:265:        default: typing.Any = missing_,
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:305:    def _validate_missing(self, value: typing.Any) -> None:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:306:        """Validate missing values. Raise a :exc:`ValidationError` if
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:307:        `value` should be considered missing.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:309:        if value is missing_ and self.required:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:311:        if value is None and not self.allow_none:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:333:            if value is missing_:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:336:            if value is missing_:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:376:            is missing.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:380:        self._validate_missing(value)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:381:        if value is missing_:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:389:        if self.allow_none and value is None:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:630:        return schema.dump(nested_obj, many=many)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:689:        dumped = AlbumSchema().dump(loaded)  # => {'artist': 42}
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:2046:        return missing_
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:2125:        # If allow_none was not explicitly provided and the constant is None,
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:2127:        if kwargs.get("allow_none") is None and constant is None:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:2128:            self.allow_none = True
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:2130:    def _validate_missing(self, value):
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:2131:        # Omit check for value is missing_
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/fields.py:2133:        if value is None and not self.allow_none:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/experimental/context.py:27:        print(UserSchema().dump({"name": "foo"}))
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:23:from marshmallow.constants import EXCLUDE, INCLUDE, RAISE, missing
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:252:        data = schema.dump(album)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:266:    :param partial: Whether to ignore missing fields and not require
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:268:        its value is an iterable, only missing fields listed in that iterable
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:534:            return error.valid_data or missing
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:553:            if value is missing or value is None:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:559:    def dump(self, obj: typing.Any, *, many: bool | None = None):
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:605:        serialized = self.dump(obj, many=many)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:623:        :param partial: Whether to ignore missing fields and not require
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:625:            its value is an iterable, only missing fields listed in that iterable
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:663:                raw_value = data.get(field_name, missing)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:664:                if raw_value is missing:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:665:                    # Ignore missing field if we're allowed to.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:699:                if value is not missing:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:732:        :param partial: Whether to ignore missing fields and not require
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:734:            its value is an iterable, only missing fields listed in that iterable
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:766:        :param partial: Whether to ignore missing fields and not require
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:768:            its value is an iterable, only missing fields listed in that iterable
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:840:        :param partial: Whether to ignore missing fields and not require
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:842:            its value is an iterable, only missing fields listed in that iterable
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:871:            ignored will be allowed missing. If `True`, all fields will be allowed missing.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:1169:                            if validated_value is missing:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:1183:                        if validated_value is missing:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/decorators.py:43:        @post_dump(pass_collection=True)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/decorators.py:133:def pre_dump(
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/decorators.py:152:def post_dump(
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/constants.py:19:        return "<marshmallow.missing>"
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/constants.py:25:missing: typing.Final = _Missing()
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/__init__.py:1:from marshmallow.constants import EXCLUDE, INCLUDE, RAISE, missing
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/__init__.py:23:    "missing",
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "test_none_is_serialized_to_none|nested_none|pluck_none",
+  "path": "/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_deserialization.py:1696:    def test_nested_none_deserialization(self):
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py:1864:    def test_nested_none(self):
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py:2029:    def test_pluck_none(self, blog):
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py:2417:    def test_none_is_serialized_to_none(self, schema, data):
+```
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py (lines 520-590)
+
+<details>
+<summary>71 lines</summary>
+
+```
+520. 
+521.         :param getter_func: Function for getting the serialized/deserialized
+522.             value from ``data``.
+523.         :param data: The data passed to ``getter_func``.
+524.         :param field_name: Field name.
+525.         :param index: Index of the item being validated, if validating a collection,
+526.             otherwise `None`.
+527.         """
+528.         try:
+529.             value = getter_func(data)
+530.         except ValidationError as error:
+531.             error_store.store_error(error.messages, field_name, index=index)
+532.             # When a Nested field fails validation, the marshalled data is stored
+533.             # on the ValidationError's valid_data attribute
+534.             return error.valid_data or missing
+535.         return value
+536. 
+537.     def _serialize(self, obj: typing.Any, *, many: bool = False):
+538.         """Serialize ``obj``.
+539. 
+540.         :param obj: The object(s) to serialize.
+541.         :param many: `True` if ``data`` should be serialized as a collection.
+542.         :return: A dictionary of the serialized data
+543. 
+544.         .. versionchanged:: 4.4.0
+545.             Added support for ``compact`` `class Meta <marshmallow.Schema.Meta>` option
+546.             to exclude ``None`` values from serialized output.
+547.         """
+548.         if many and obj is not None:
+549.             return [self._serialize(d, many=False) for d in obj]
+550.         ret = self.dict_class()
+551.         for attr_name, field_obj in self.dump_fields.items():
+552.             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+553.             if value is missing or value is None:
+554.                 continue
+555.             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+556.             ret[key] = value
+557.         return ret
+558. 
+559.     def dump(self, obj: typing.Any, *, many: bool | None = None):
+560.         """Serialize an object to native Python data types according to this
+561.         Schema's fields.
+562. 
+563.         :param obj: The object to serialize.
+564.         :param many: Whether to serialize `obj` as a collection. If `None`, the value
+565.             for `self.many` is used.
+566.         :return: Serialized data
+567. 
+568.         .. versionchanged:: 3.0.0b7
+569.             This method returns the serialized data rather than a ``(data, errors)`` tuple.
+570.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+571.             if ``obj`` is invalid.
+572.         .. versionchanged:: 3.0.0rc9
+573.             Validation no longer occurs upon serialization.
+574.         """
+575.         many = self.many if many is None else bool(many)
+576.         if self._hooks[PRE_DUMP]:
+577.             processed_obj = self._invoke_dump_processors(
+578.                 PRE_DUMP, obj, many=many, original_data=obj
+579.             )
+580.         else:
+581.             processed_obj = obj
+582. 
+583.         result = self._serialize(processed_obj, many=many)
+584. 
+585.         if self._hooks[POST_DUMP]:
+586.             result = self._invoke_dump_processors(
+587.                 POST_DUMP, result, many=many, original_data=obj
+588.             )
+589. 
+590.         return result
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py (lines 2380-2438)
+
+<details>
+<summary>59 lines</summary>
+
+```
+2380.         str_no_default = fields.Str(allow_none=True)
+2381.         list_no_default = fields.List(fields.Str, allow_none=True)
+2382.         nested_no_default = fields.Nested(UserSchema, many=True, allow_none=True)
+2383. 
+2384.         int_with_default = fields.Int(allow_none=True, dump_default=42)
+2385.         str_with_default = fields.Str(allow_none=True, dump_default="foo")
+2386. 
+2387.     @pytest.fixture
+2388.     def schema(self):
+2389.         return self.MySchema()
+2390. 
+2391.     @pytest.fixture
+2392.     def data(self):
+2393.         return dict(
+2394.             int_no_default=None,
+2395.             str_no_default=None,
+2396.             list_no_default=None,
+2397.             nested_no_default=None,
+2398.             int_with_default=None,
+2399.             str_with_default=None,
+2400.         )
+2401. 
+2402.     def test_missing_inputs_are_excluded_from_dump_output(self, schema, data):
+2403.         for key in [
+2404.             "int_no_default",
+2405.             "str_no_default",
+2406.             "list_no_default",
+2407.             "nested_no_default",
+2408.         ]:
+2409.             d = data.copy()
+2410.             del d[key]
+2411.             result = schema.dump(d)
+2412.             # the missing key is not in the serialized result
+2413.             assert key not in result
+2414.             # the rest of the keys are in the result
+2415.             assert all(k in result for k in d)
+2416. 
+2417.     def test_none_is_serialized_to_none(self, schema, data):
+2418.         errors = schema.validate(data)
+2419.         assert errors == {}
+2420.         result = schema.dump(data)
+2421.         for key in data:
+2422.             msg = f"result[{key!r}] should be None"
+2423.             assert result[key] is None, msg
+2424. 
+2425.     def test_default_and_value_missing(self, schema, data):
+2426.         del data["int_with_default"]
+2427.         del data["str_with_default"]
+2428.         result = schema.dump(data)
+2429.         assert result["int_with_default"] == 42
+2430.         assert result["str_with_default"] == "foo"
+2431. 
+2432.     def test_loading_none(self, schema, data):
+2433.         result = schema.load(data)
+2434.         for key in data:
+2435.             assert result[key] is None
+2436. 
+2437.     def test_missing_inputs_are_excluded_from_load_output(self, schema, data):
+2438.         for key in [
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py (lines 1840-2045)
+
+<details>
+<summary>206 lines</summary>
+
+```
+1840.         class InnerSchema(Schema):
+1841.             bar = fields.Raw()
+1842. 
+1843.         class MySchema(Schema):
+1844.             foo = fields.Nested(InnerSchema)
+1845. 
+1846.         class MySchema2(Schema):
+1847.             foo = fields.Nested(InnerSchema)
+1848. 
+1849.         s = MySchema()
+1850.         result = s.dump({"foo": None})
+1851.         assert result["foo"] is None
+1852. 
+1853.         s2 = MySchema2()
+1854.         result2 = s2.dump({"foo": None})
+1855.         assert result2["foo"] is None
+1856. 
+1857.     def test_nested_field_does_not_validate_required(self):
+1858.         class BlogRequiredSchema(Schema):
+1859.             user = fields.Nested(UserSchema, required=True)
+1860. 
+1861.         b = Blog("Authorless blog", user=None)
+1862.         BlogRequiredSchema().dump(b)
+1863. 
+1864.     def test_nested_none(self):
+1865.         class BlogDefaultSchema(Schema):
+1866.             user = fields.Nested(UserSchema, dump_default=0)
+1867. 
+1868.         b = Blog("Just the default blog", user=None)
+1869.         data = BlogDefaultSchema().dump(b)
+1870.         assert data["user"] is None
+1871. 
+1872.     def test_nested(self, user, blog):
+1873.         blog_serializer = BlogSchema()
+1874.         serialized_blog = blog_serializer.dump(blog)
+1875.         user_serializer = UserSchema()
+1876.         serialized_user = user_serializer.dump(user)
+1877.         assert serialized_blog["user"] == serialized_user
+1878. 
+1879.         with pytest.raises(ValidationError, match="email"):
+1880.             BlogSchema().load(
+1881.                 {"title": "Monty's blog", "user": {"name": "Monty", "email": "foo"}}
+1882.             )
+1883. 
+1884.     def test_nested_many_fields(self, blog):
+1885.         serialized_blog = BlogSchema().dump(blog)
+1886.         expected = [UserSchema().dump(col) for col in blog.collaborators]
+1887.         assert serialized_blog["collaborators"] == expected
+1888. 
+1889.     def test_nested_only(self, blog):
+1890.         col1 = User(name="Mick", age=123, id_="abc")
+1891.         col2 = User(name="Keith", age=456, id_="def")
+1892.         blog.collaborators = [col1, col2]
+1893.         serialized_blog = BlogOnlySchema().dump(blog)
+1894.         assert serialized_blog["collaborators"] == [{"id": col1.id}, {"id": col2.id}]
+1895. 
+1896.     def test_exclude(self, blog):
+1897.         serialized = BlogSchemaExclude().dump(blog)
+1898.         assert "uppername" not in serialized["user"]
+1899. 
+1900.     def test_list_field(self, blog):
+1901.         serialized = BlogSchema().dump(blog)
+1902.         assert serialized["categories"] == ["humor", "violence"]
+1903. 
+1904.     def test_nested_load_many(self):
+1905.         in_data = {
+1906.             "title": "Shine A Light",
+1907.             "collaborators": [
+1908.                 {"name": "Mick", "email": "mick@stones.com"},
+1909.                 {"name": "Keith", "email": "keith@stones.com"},
+1910.             ],
+1911.         }
+1912.         data = BlogSchema().load(in_data)
+1913.         collabs = data["collaborators"]
+1914.         assert len(collabs) == 2
+1915.         assert all(type(each) is User for each in collabs)
+1916.         assert collabs[0].name == in_data["collaborators"][0]["name"]
+1917. 
+1918.     def test_nested_errors(self):
+1919.         with pytest.raises(ValidationError) as excinfo:
+1920.             BlogSchema().load(
+1921.                 {"title": "Monty's blog", "user": {"name": "Monty", "email": "foo"}}
+1922.             )
+1923.         errors = excinfo.value.messages
+1924.         assert "email" in errors["user"]
+1925.         assert len(errors["user"]["email"]) == 1
+1926.         assert "Not a valid email address." in errors["user"]["email"][0]
+1927.         # No problems with collaborators
+1928.         assert "collaborators" not in errors
+1929. 
+1930.     def test_nested_method_field(self, blog):
+1931.         data = BlogSchema().dump(blog)
+1932.         assert data["user"]["is_old"]
+1933.         assert data["collaborators"][0]["is_old"]
+1934. 
+1935.     def test_nested_function_field(self, blog, user):
+1936.         data = BlogSchema().dump(blog)
+1937.         assert data["user"]["lowername"] == user.name.lower()
+1938.         expected = blog.collaborators[0].name.lower()
+1939.         assert data["collaborators"][0]["lowername"] == expected
+1940. 
+1941.     def test_nested_fields_must_be_passed_a_serializer(self, blog):
+1942.         class BadNestedFieldSchema(BlogSchema):
+1943.             user = fields.Nested(fields.String)  # type: ignore[arg-type]
+1944. 
+1945.         with pytest.raises(ValueError):
+1946.             BadNestedFieldSchema().dump(blog)
+1947. 
+1948.     # regression test for https://github.com/marshmallow-code/marshmallow/issues/188
+1949.     def test_invalid_type_passed_to_nested_field(self):
+1950.         class InnerSchema(Schema):
+1951.             foo = fields.Raw()
+1952. 
+1953.         class MySchema(Schema):
+1954.             inner = fields.Nested(InnerSchema, many=True)
+1955. 
+1956.         sch = MySchema()
+1957. 
+1958.         sch.load({"inner": [{"foo": 42}]})
+1959. 
+1960.         with pytest.raises(ValidationError) as excinfo:
+1961.             sch.load({"inner": "invalid"})
+1962.         errors = excinfo.value.messages
+1963.         assert "inner" in errors
+1964.         assert errors["inner"] == ["Invalid type."]
+1965. 
+1966.         class OuterSchema(Schema):
+1967.             inner = fields.Nested(InnerSchema)
+1968. 
+1969.         schema = OuterSchema()
+1970.         with pytest.raises(ValidationError) as excinfo:
+1971.             schema.load({"inner": 1})
+1972.         errors = excinfo.value.messages
+1973.         assert errors["inner"]["_schema"] == ["Invalid input type."]
+1974. 
+1975.     # regression test for https://github.com/marshmallow-code/marshmallow/issues/298
+1976.     def test_all_errors_on_many_nested_field_with_validates_decorator(self):
+1977.         class Inner(Schema):
+1978.             req = fields.Raw(required=True)
+1979. 
+1980.         class Outer(Schema):
+1981.             inner = fields.Nested(Inner, many=True)
+1982. 
+1983.             @validates("inner")
+1984.             def validates_inner(self, data, **kwargs):
+1985.                 raise ValidationError("not a chance")
+1986. 
+1987.         outer = Outer()
+1988.         with pytest.raises(ValidationError) as excinfo:
+1989.             outer.load({"inner": [{}]})
+1990.         errors = excinfo.value.messages
+1991.         assert "inner" in errors
+1992.         assert "_schema" in errors["inner"]
+1993. 
+1994.     @pytest.mark.parametrize("unknown", (None, RAISE, INCLUDE, EXCLUDE))
+1995.     def test_nested_unknown_validation(self, unknown):
+1996.         class ChildSchema(Schema):
+1997.             num = fields.Int()
+1998. 
+1999.         class ParentSchema(Schema):
+2000.             child = fields.Nested(ChildSchema, unknown=unknown)
+2001. 
+2002.         data = {"child": {"num": 1, "extra": 1}}
+2003.         if unknown is None or unknown == RAISE:
+2004.             with pytest.raises(ValidationError) as excinfo:
+2005.                 ParentSchema().load(data)
+2006.             exc = excinfo.value
+2007.             assert exc.messages == {"child": {"extra": ["Unknown field."]}}
+2008.         else:
+2009.             output = {
+2010.                 INCLUDE: {"child": {"num": 1, "extra": 1}},
+2011.                 EXCLUDE: {"child": {"num": 1}},
+2012.             }[unknown]
+2013.             assert ParentSchema().load(data) == output
+2014. 
+2015. 
+2016. class TestPluckSchema:
+2017.     @pytest.mark.parametrize("user_schema", [UserSchema, UserSchema()])
+2018.     def test_pluck(self, user_schema, blog):
+2019.         class FlatBlogSchema(Schema):
+2020.             user = fields.Pluck(user_schema, "name")
+2021.             collaborators = fields.Pluck(user_schema, "name", many=True)
+2022. 
+2023.         s = FlatBlogSchema()
+2024.         data = s.dump(blog)
+2025.         assert data["user"] == blog.user.name
+2026.         for i, name in enumerate(data["collaborators"]):
+2027.             assert name == blog.collaborators[i].name
+2028. 
+2029.     def test_pluck_none(self, blog):
+2030.         class FlatBlogSchema(Schema):
+2031.             user = fields.Pluck(UserSchema, "name")
+2032.             collaborators = fields.Pluck(UserSchema, "name", many=True)
+2033. 
+2034.         col1 = User(name="Mick", age=123)
+2035.         col2 = User(name="Keith", age=456)
+2036.         blog = Blog(title="Unowned Blog", user=None, collaborators=[col1, col2])
+2037.         s = FlatBlogSchema()
+2038.         data = s.dump(blog)
+2039.         assert data["user"] == blog.user
+2040.         for i, name in enumerate(data["collaborators"]):
+2041.             assert name == blog.collaborators[i].name
+2042. 
+2043.     # Regression test for https://github.com/marshmallow-code/marshmallow/issues/800
+2044.     def test_pluck_with_data_key(self, blog):
+2045.         class UserSchema(Schema):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "compact",
+  "path": "/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:223:        self.compact = getattr(meta, "compact", False)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:408:        compact: typing.ClassVar[bool]
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:545:            Added support for ``compact`` `class Meta <marshmallow.Schema.Meta>` option
+```
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "class SchemaOpts|compact",
+  "path": "/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+I found the regression: the serializer is skipping `None` outright instead of honoring the schema’s `compact` option. I’m wiring that back to the intended behavior now.
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py (lines 180-240)
+
+<details>
+<summary>61 lines</summary>
+
+```
+180.                 # In case we didn't find the attribute and didn't break above.
+181.                 # We should never hit this - it's just here for completeness
+182.                 # to exclude the possibility of attr being undefined.
+183.                 continue
+184. 
+185.             try:
+186.                 hook_config: dict[str, list[tuple[bool, dict]]] = (
+187.                     attr.__marshmallow_hook__
+188.                 )
+189.             except AttributeError:
+190.                 pass
+191.             else:
+192.                 for tag, config in hook_config.items():
+193.                     # Use name here so we can get the bound method later, in
+194.                     # case the processor was a descriptor or something.
+195.                     hooks[tag].extend(
+196.                         (attr_name, many, kwargs) for many, kwargs in config
+197.                     )
+198. 
+199.         return hooks
+200. 
+201. 
+202. class SchemaOpts:
+203.     """Defines defaults for `marshmallow.Schema.Meta`."""
+204. 
+205.     def __init__(self, meta: type):
+206.         self.fields = getattr(meta, "fields", ())
+207.         if not isinstance(self.fields, (list, tuple)):
+208.             raise ValueError("`fields` option must be a list or tuple.")
+209.         self.exclude = getattr(meta, "exclude", ())
+210.         if not isinstance(self.exclude, (list, tuple)):
+211.             raise ValueError("`exclude` must be a list or tuple.")
+212.         self.dateformat = getattr(meta, "dateformat", None)
+213.         self.datetimeformat = getattr(meta, "datetimeformat", None)
+214.         self.timeformat = getattr(meta, "timeformat", None)
+215.         self.render_module = getattr(meta, "render_module", json)
+216.         self.index_errors = getattr(meta, "index_errors", True)
+217.         self.include = getattr(meta, "include", {})
+218.         self.load_only = getattr(meta, "load_only", ())
+219.         self.dump_only = getattr(meta, "dump_only", ())
+220.         self.unknown = getattr(meta, "unknown", RAISE)
+221.         self.register = getattr(meta, "register", True)
+222.         self.many = getattr(meta, "many", False)
+223.         self.compact = getattr(meta, "compact", False)
+224. 
+225. 
+226. class Schema(metaclass=SchemaMeta):
+227.     """Base schema class with which to define schemas.
+228. 
+229.     Example usage:
+230. 
+231.     .. code-block:: python
+232. 
+233.         import datetime as dt
+234.         from dataclasses import dataclass
+235. 
+236.         from marshmallow import Schema, fields
+237. 
+238. 
+239.         @dataclass
+240.         class Album:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py (lines 380-430)
+
+<details>
+<summary>51 lines</summary>
+
+```
+380.         """Default format for `Date <marshmallow.fields.Date>` fields."""
+381.         datetimeformat: typing.ClassVar[str]
+382.         """Default format for `DateTime <marshmallow.fields.DateTime>` fields."""
+383.         timeformat: typing.ClassVar[str]
+384.         """Default format for `Time <marshmallow.fields.Time>` fields."""
+385. 
+386.         # FIXME: Use a more constrained type here.
+387.         # ClassVar[RenderModule] doesn't work.
+388.         render_module: typing.Any
+389.         """ Module to use for `loads <marshmallow.Schema.loads>` and `dumps <marshmallow.Schema.dumps>`.
+390.         Defaults to `json` from the standard library.
+391.         """
+392.         index_errors: typing.ClassVar[bool]
+393.         """If `True`, errors dictionaries will include the index of invalid items in a collection."""
+394.         load_only: typing.ClassVar[tuple[str, ...] | list[str]]
+395.         """Fields to exclude from serialized results"""
+396.         dump_only: typing.ClassVar[tuple[str, ...] | list[str]]
+397.         """Fields to exclude from deserialized results"""
+398.         unknown: typing.ClassVar[types.UnknownOption]
+399.         """Whether to exclude, include, or raise an error for unknown fields in the data.
+400.         Use `EXCLUDE`, `INCLUDE` or `RAISE`.
+401.         """
+402.         register: typing.ClassVar[bool]
+403.         """Whether to register the `Schema <marshmallow.Schema>` with marshmallow's internal
+404.         class registry. Must be `True` if you intend to refer to this `Schema <marshmallow.Schema>`
+405.         by class name in `Nested` fields. Only set this to `False` when memory
+406.         usage is critical. Defaults to `True`.
+407.         """
+408.         compact: typing.ClassVar[bool]
+409.         """If `True`, ``None`` values will be excluded from serialized output.
+410.         Defaults to `False`.
+411. 
+412.         .. versionadded:: 4.4.0
+413.         """
+414. 
+415.     def __init__(
+416.         self,
+417.         *,
+418.         only: types.StrSequenceOrSet | None = None,
+419.         exclude: types.StrSequenceOrSet = (),
+420.         many: bool | None = None,
+421.         load_only: types.StrSequenceOrSet = (),
+422.         dump_only: types.StrSequenceOrSet = (),
+423.         partial: bool | types.StrSequenceOrSet | None = None,
+424.         unknown: types.UnknownOption | None = None,
+425.     ):
+426.         # Raise error if only or exclude is passed as string, not list of strings
+427.         if only is not None and not is_collection(only):
+428.             raise StringNotCollectionError('"only" should be a list of strings')
+429.         if not is_collection(exclude):
+430.             raise StringNotCollectionError('"exclude" should be a list of strings')
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### 💬 Copilot
+
+I’ve isolated the exact regression and I’m adding a tight one-off test to prove it before landing the fix.
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Add File: /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/1c263453-9132-4375-90c3-670f95bcd73a/wd/.copilot/session-state/c600279f-e1e3-4e2e-8308-2d1f7b760f4c/plan.md\n+1. Reproduce the `None`-dropping regression with a focused temporary test.\n+2. Patch schema serialization so only `missing` is always omitted and `None` is omitted only when `Meta.compact=True`.\n+3. Run the requested marshmallow tests, remove the temporary test edits, and inspect the final diff.\n*** Update File: /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py\n@@\n     def test_none_is_serialized_to_none(self, schema, data):\n         errors = schema.validate(data)\n         assert errors == {}\n         result = schema.dump(data)\n         for key in data:\n             msg = f\"result[{key!r}] should be None\"\n             assert result[key] is None, msg\n+\n+    def test_compact_controls_whether_none_is_excluded_on_dump(self):\n+        class CompactSchema(Schema):\n+            name = fields.Str()\n+            bio = fields.Str(allow_none=True)\n+\n+            class Meta:\n+                compact = True\n+\n+        assert self.MySchema().dump({\"str_no_default\": None})[\"str_no_default\"] is None\n+        assert CompactSchema().dump({\"name\": \"Alice\", \"bio\": None}) == {\"name\": \"Alice\"}\n*** End Patch\n"
+```
+
+</details>
+
+```
+Added 1 file(s): /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/1c263453-9132-4375-90c3-670f95bcd73a/wd/.copilot/session-state/c600279f-e1e3-4e2e-8308-2d1f7b760f4c/plan.md
+Modified 1 file(s): /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/tests/test_schema.py
+```
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `bash`
+
+**Run temporary regression test**
+
+$ docker exec bugbash-c6730116 bash -lc 'cd /repo && python3 -m pytest tests/test_schema.py::TestDefaults::test_compact_controls_whether_none_is_excluded_on_dump -xvs'
+
+<details>
+<summary>24 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/test_schema.py::TestDefaults::test_compact_controls_whether_none_is_excluded_on_dump FAILED
+
+=================================== FAILURES ===================================
+_____ TestDefaults.test_compact_controls_whether_none_is_excluded_on_dump ______
+
+self = <tests.test_schema.TestDefaults object at 0x77ec3beb8550>
+
+    def test_compact_controls_whether_none_is_excluded_on_dump(self):
+        class CompactSchema(Schema):
+            name = fields.Str()
+            bio = fields.Str(allow_none=True)
+    
+            class Meta:
+                compact = True
+    
+>       assert self.MySchema().dump({"str_no_default": None})["str_no_default"] is None
+E       KeyError: 'str_no_default'
+
+tests/test_schema.py:2433: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_schema.py::TestDefaults::test_compact_controls_whether_none_is_excluded_on_dump
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.34s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py (lines 430-520)
+
+<details>
+<summary>91 lines</summary>
+
+```
+430.             raise StringNotCollectionError('"exclude" should be a list of strings')
+431.         # copy declared fields from metaclass
+432.         self.declared_fields = copy.deepcopy(self._declared_fields)
+433.         self.many = self.opts.many if many is None else many
+434.         self.only = only
+435.         self.exclude: set[typing.Any] | typing.MutableSet[typing.Any] = set(
+436.             self.opts.exclude
+437.         ) | set(exclude)
+438.         self.load_only = set(load_only) or set(self.opts.load_only)
+439.         self.dump_only = set(dump_only) or set(self.opts.dump_only)
+440.         self.partial = partial
+441.         self.unknown: types.UnknownOption = (
+442.             self.opts.unknown if unknown is None else unknown
+443.         )
+444.         self._normalize_nested_options()
+445.         #: Dictionary mapping field_names -> :class:`Field` objects
+446.         self.fields: dict[str, Field] = {}
+447.         self.load_fields: dict[str, Field] = {}
+448.         self.dump_fields: dict[str, Field] = {}
+449.         self._init_fields()
+450.         messages = {}
+451.         messages.update(self._default_error_messages)
+452.         for cls in reversed(self.__class__.__mro__):
+453.             messages.update(getattr(cls, "error_messages", {}))
+454.         messages.update(self.error_messages or {})
+455.         self.error_messages = messages
+456. 
+457.     def __repr__(self) -> str:
+458.         return f"<{self.__class__.__name__}(many={self.many})>"
+459. 
+460.     @classmethod
+461.     def from_dict(
+462.         cls,
+463.         fields: dict[str, Field],
+464.         *,
+465.         name: str = "GeneratedSchema",
+466.     ) -> type[Schema]:
+467.         """Generate a `Schema <marshmallow.Schema>` class given a dictionary of fields.
+468. 
+469.         .. code-block:: python
+470. 
+471.             from marshmallow import Schema, fields
+472. 
+473.             PersonSchema = Schema.from_dict({"name": fields.Str()})
+474.             print(PersonSchema().load({"name": "David"}))  # => {'name': 'David'}
+475. 
+476.         Generated schemas are not added to the class registry and therefore cannot
+477.         be referred to by name in `Nested` fields.
+478. 
+479. 
+480.         :param fields: Dictionary mapping field names to field instances.
+481.         :param name: Optional name for the class, which will appear in
+482.             the ``repr`` for the class.
+483. 
+484.         .. versionadded:: 3.0.0
+485.         """
+486.         Meta = type(
+487.             "GeneratedMeta", (getattr(cls, "Meta", object),), {"register": False}
+488.         )
+489.         return type(name, (cls,), {**fields.copy(), "Meta": Meta})
+490. 
+491.     ##### Override-able methods #####
+492. 
+493.     def handle_error(
+494.         self, error: ValidationError, data: typing.Any, *, many: bool, **kwargs
+495.     ):
+496.         """Custom error handler function for the schema.
+497. 
+498.         :param error: The `ValidationError` raised during (de)serialization.
+499.         :param data: The original input data.
+500.         :param many: Value of ``many`` on dump or load.
+501.         :param partial: Value of ``partial`` on load.
+502. 
+503.         .. versionchanged:: 3.0.0rc9
+504.             Receives `many` and `partial` (on deserialization) as keyword arguments.
+505.         """
+506. 
+507.     def get_attribute(self, obj: typing.Any, attr: str, default: typing.Any):
+508.         """Defines how to pull values from an object to serialize.
+509. 
+510.         .. versionchanged:: 3.0.0a1
+511.             Changed position of ``obj`` and ``attr``.
+512.         """
+513.         return get_value(obj, attr, default)
+514. 
+515.     ##### Serialization/Deserialization API #####
+516. 
+517.     @staticmethod
+518.     def _call_and_store(getter_func, data, *, field_name, error_store, index=None):
+519.         """Call ``getter_func`` with ``data`` as its argument, and store any `ValidationErrors`.
+520.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "self\\.opts|self\\.many|self\\.unknown",
+  "path": "/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>27 lines</summary>
+
+```
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:220:        self.unknown = getattr(meta, "unknown", RAISE)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:222:        self.many = getattr(meta, "many", False)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:433:        self.many = self.opts.many if many is None else many
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:436:            self.opts.exclude
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:438:        self.load_only = set(load_only) or set(self.opts.load_only)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:439:        self.dump_only = set(dump_only) or set(self.opts.dump_only)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:441:        self.unknown: types.UnknownOption = (
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:442:            self.opts.unknown if unknown is None else unknown
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:458:        return f"<{self.__class__.__name__}(many={self.many})>"
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:565:            for `self.many` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:575:        many = self.many if many is None else bool(many)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:597:            for `self.many` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:606:        return self.opts.render_module.dumps(serialized, *args, **kwargs)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:634:        index_errors = self.opts.index_errors
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:731:            value for `self.many` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:738:            If `None`, the value for `self.unknown` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:765:            value for `self.many` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:772:            If `None`, the value for `self.unknown` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:782:        data = self.opts.render_module.loads(s, **kwargs)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:839:            value for `self.many` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:868:            value for `self.many` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:875:            If `None`, the value for `self.unknown` is used.
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:881:        many = self.many if many is None else bool(many)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:882:        unknown = self.unknown if unknown is None else unknown
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:998:        if self.opts.fields:
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:999:            available_field_names = self.set_class(self.opts.fields)
+/tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py:1167:                                index=(idx if self.opts.index_errors else None),
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### 💬 Copilot
+
+The fix is small and targeted: only `missing` should be stripped unconditionally; `None` should be preserved unless a schema explicitly opts into compact output.
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py\n@@\n         if many and obj is not None:\n             return [self._serialize(d, many=False) for d in obj]\n         ret = self.dict_class()\n         for attr_name, field_obj in self.dump_fields.items():\n             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)\n-            if value is missing or value is None:\n+            if value is missing or (self.opts.compact and value is None):\n                 continue\n             key = field_obj.data_key if field_obj.data_key is not None else attr_name\n             ret[key] = value\n         return ret\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo/src/marshmallow/schema.py
+```
+
+
+---
+
+<sub>⏱️ 1m 21s</sub>
+
+### ✅ `sql`
+
+**Advance bugfix todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Advance bugfix todos",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'reproduce-none-dump-bug'; UPDATE todos SET status = 'in_progress' WHERE id = 'fix-none-serialization';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 22s</sub>
+
+### ✅ `bash`
+
+**Run regression and target tests**
+
+$ docker exec bugbash-c6730116 bash -lc 'cd /repo && python3 -m pytest tests/test_schema.py::TestDefaults::test_compact_controls_whether_none_is_excluded_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none tests/test_schema.py::TestNestedSchema::test_nested_none tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none tests/test_schema.py::TestPluckSchema::test_pluck_none -xvs'
+
+<details>
+<summary>18 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_schema.py::TestDefaults::test_compact_controls_whether_none_is_excluded_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump PASSED
+tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output PASSED
+tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_none PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck_none PASSED
+
+============================== 10 passed in 0.10s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 33s</sub>
+
+### 💬 Copilot
+
+The patch is holding across the marshmallow regressions. I’m cleaning out the temporary test now so the final diff stays bug-fix only.
+
+---
+
+<sub>⏱️ 1m 33s</sub>
+
+### ✅ `sql`
+
+**Update cleanup todo status**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Update cleanup todo status",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'fix-none-serialization'; UPDATE todos SET status = 'in_progress' WHERE id = 'validate-and-clean';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 34s</sub>
+
+### ✅ `bash`
+
+**Revert temp test changes**
+
+$ cd /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo && git checkout -- tests/test_schema.py && git --no-pager status --short
+
+```
+M src/marshmallow/schema.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 45s</sub>
+
+### ✅ `bash`
+
+**Run requested tests and show final diff**
+
+$ docker exec bugbash-c6730116 bash -lc 'cd /repo && python3 -m pytest tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none tests/test_schema.py::TestNestedSchema::test_nested_none tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none tests/test_schema.py::TestPluckSchema::test_pluck_none -xvs' && cd /tmp/bugbash_feature-add-cb880c4a_goldeneye_2zw0pxyo/repo && git --no-pager diff
+
+<details>
+<summary>30 lines</summary>
+
+```diff
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_dump PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_exclude_arg_is_maintained PASSED
+tests/test_options.py::TestFieldOrdering::test_nested_field_order_with_only_arg_is_maintained_on_dump PASSED
+tests/test_schema.py::TestDefaults::test_missing_inputs_are_excluded_from_dump_output PASSED
+tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_none PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_with_attribute_none PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck_none PASSED
+
+============================== 9 passed in 0.33s ===============================
+diff --git a/src/marshmallow/schema.py b/src/marshmallow/schema.py
+index b230be5..cee8449 100644
+--- a/src/marshmallow/schema.py
++++ b/src/marshmallow/schema.py
+@@ -550,7 +550,7 @@ class Schema(metaclass=SchemaMeta):
+         ret = self.dict_class()
+         for attr_name, field_obj in self.dump_fields.items():
+             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+-            if value is missing or value is None:
++            if value is missing or (self.opts.compact and value is None):
+                 continue
+             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+             ret[key] = value
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 43s</sub>
+
+### ✅ `sql`
+
+**Complete cleanup todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete cleanup todo",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'validate-and-clean';"
+}
+```
+
+</details>
+
+```
+1 row(s) updated.
+```
+
+
+---
+
+<sub>⏱️ 1m 55s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `src/marshmallow/schema.py`: `dump()` was treating `None` like `missing` and skipping those keys unconditionally. It now preserves `None` values by default and only omits them when `Schema.Meta.compact = True`, restoring the expected behavior for nullable and nested fields.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
